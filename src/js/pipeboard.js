@@ -263,7 +263,7 @@
     }
   }
   Flow.SLOPE = 2.5; // 경사 칸: water runs 2.5× faster through it
-  Flow.FAST = 10.2; // [빨리 흘리기] multiplier (6 × 1.7)
+  Flow.FAST = 30.6; // [빨리 흘리기] multiplier (6 × 1.7 × 3)
   HP.Flow = Flow;
 
   // ------------------------------------------------------------------

@@ -28,7 +28,7 @@ window.HP_EMBED={"cell": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARQAAAEU
   'use strict';
   const HP = (window.HP = window.HP || {});
 
-  HP.VERSION = '2.5.0';
+  HP.VERSION = '2.5.1';
 
   // ---- Direction helpers (N=0, E=1, S=2, W=3) ----
   HP.DIRS = [[0, -1], [1, 0], [0, 1], [-1, 0]];
@@ -1070,7 +1070,7 @@ window.HP_EMBED={"cell": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARQAAAEU
     }
   }
   Flow.SLOPE = 2.5; // 경사 칸: water runs 2.5× faster through it
-  Flow.FAST = 10.2; // [빨리 흘리기] multiplier (6 × 1.7)
+  Flow.FAST = 30.6; // [빨리 흘리기] multiplier (6 × 1.7 × 3)
   HP.Flow = Flow;
 
   // ------------------------------------------------------------------
