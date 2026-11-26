@@ -6,14 +6,14 @@
   // Base connection masks are bit flags: N=1, E=2, S=4, W=8
   // spriteRot: quarter-turns applied to the sprite so its drawing matches `mask` at rot 0.
   HP.CATALOG = {
-    straight: { id: 'straight', name: '직선형', mask: 5, sprite: 'straight', spriteRot: 0, price: 15, unlock: 1, desc: '위↔아래 직선 연결' },
-    cornerL: { id: 'cornerL', name: '좌회전형', mask: 12, sprite: 'corner', spriteRot: 1, price: 15, unlock: 1, desc: '아래에서 들어와 왼쪽으로' },
-    cornerR: { id: 'cornerR', name: '우회전형', mask: 6, sprite: 'corner', spriteRot: 0, price: 15, unlock: 1, desc: '아래에서 들어와 오른쪽으로' },
-    cap: { id: 'cap', name: '막음 마개', mask: 0, sprite: 'cap', spriteRot: 0, price: 8, unlock: 10, desc: '배치된 파이프의 새는 구멍 1개 차단', tool: true },
-    tee: { id: 'tee', name: 'T자형', mask: 14, sprite: 'tee', spriteRot: 0, price: 22, unlock: 16, desc: '세 방향으로 물을 나눔' },
-    cross: { id: 'cross', name: '십자형', mask: 15, sprite: 'cross', spriteRot: 0, price: 27, unlock: 31, desc: '네 방향 모두 연결' },
-    golden: { id: 'golden', name: '황금 파이프', mask: 0, sprite: 'golden', spriteRot: 0, price: 52, unlock: 15, desc: '주변 파이프에 자동으로 맞춰 연결 (희귀)', rare: true },
-    bridge: { id: 'bridge', name: '교차 연결형', mask: 15, sprite: 'bridge', spriteRot: 0, price: 32, unlock: 40, desc: '두 물길이 섞이지 않고 교차 (특수)' },
+    straight: { id: 'straight', name: '직선형', mask: 5, sprite: 'straight', spriteRot: 0, price: 18, unlock: 1, desc: '위↔아래 직선 연결' },
+    cornerL: { id: 'cornerL', name: '좌회전형', mask: 12, sprite: 'corner', spriteRot: 1, price: 18, unlock: 1, desc: '아래에서 들어와 왼쪽으로' },
+    cornerR: { id: 'cornerR', name: '우회전형', mask: 6, sprite: 'corner', spriteRot: 0, price: 18, unlock: 1, desc: '아래에서 들어와 오른쪽으로' },
+    cap: { id: 'cap', name: '막음 마개', mask: 0, sprite: 'cap', spriteRot: 0, price: 10, unlock: 10, desc: '배치된 파이프의 새는 구멍 1개 차단', tool: true },
+    tee: { id: 'tee', name: 'T자형', mask: 14, sprite: 'tee', spriteRot: 0, price: 26, unlock: 16, desc: '세 방향으로 물을 나눔' },
+    cross: { id: 'cross', name: '십자형', mask: 15, sprite: 'cross', spriteRot: 0, price: 32, unlock: 31, desc: '네 방향 모두 연결' },
+    golden: { id: 'golden', name: '황금 파이프', mask: 0, sprite: 'golden', spriteRot: 0, price: 62, unlock: 15, desc: '주변 파이프에 자동으로 맞춰 연결 (희귀)', rare: true },
+    bridge: { id: 'bridge', name: '교차 연결형', mask: 15, sprite: 'bridge', spriteRot: 0, price: 38, unlock: 40, desc: '두 물길이 섞이지 않고 교차 (특수)' },
   };
   HP.SHOP_ORDER = ['straight', 'cornerL', 'cornerR', 'tee', 'cross', 'cap', 'golden', 'bridge'];
 
@@ -45,7 +45,7 @@
       this.pickupsFree = 3;
       this.itemUses = {};
     }
-    // pipe prices are flat on every stage (basic pipe = 15G); the settings offset moves them ±3G
+    // pipe prices are flat on every stage (basic pipe = 18G); the settings offset moves them ±3G
     priceMult() {
       return 1;
     }

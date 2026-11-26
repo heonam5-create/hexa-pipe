@@ -3,7 +3,7 @@
   'use strict';
   const HP = (window.HP = window.HP || {});
 
-  HP.VERSION = '2.7.0';
+  HP.VERSION = '2.8.0';
 
   // ---- Direction helpers (N=0, E=1, S=2, W=3) ----
   HP.DIRS = [[0, -1], [1, 0], [0, 1], [-1, 0]];

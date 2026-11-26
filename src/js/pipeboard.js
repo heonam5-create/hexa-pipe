@@ -277,6 +277,10 @@
   // reference player = a slightly slower-than-average 20-30s player (85% of the measured average income),
   // so most players in that range can clear every stage; faster players get a bit more room.
   Gen.REF_PACE = 0.85;
+  // Water speed does NOT follow pipe prices: it is tuned as if a basic pipe cost SPEED_REF_PRICE,
+  // then sped up by SPEED_BOOST. Changing prices only changes how hard it is to keep up.
+  Gen.SPEED_REF_PRICE = 15;
+  Gen.SPEED_BOOST = 1.0;
   Gen.slack = function (level) { return 5 - 2.5 * Math.min(1, (level - 1) / 79); };
 
   Gen.params = function (L) {
@@ -664,18 +668,19 @@
     const rate = Gen.goldRate(P.colors, level) * Gen.REF_PACE * (P.bonus ? 2 : 1);
     const T = Gen.slack(level) + (P.bonus ? 3 : 0);
     const byDist = solution.slice().sort((a, b) => a.dist - b.dist);
-    let cum = 0, acts = 0, sp = P.speed;
+    const refK = Gen.SPEED_REF_PRICE / HP.CATALOG.straight.price;
+    let cum = 0, real = 0, acts = 0, sp = P.speed;
     for (const s of byDist) {
       const c = cells[s.y][s.x];
-      if (!s.fixed) { cum += Math.round(HP.CATALOG[s.type].price * mult); acts += 1.2; }
-      if (c.kind === 'ice') { cum += c.iceCost; acts += 1; }
+      if (!s.fixed) { const pr = Math.round(HP.CATALOG[s.type].price * mult); cum += pr * refK; real += pr; acts += 1.2; }
+      if (c.kind === 'ice') { cum += c.iceCost; real += c.iceCost; acts += 1; }
       if (c.kind === 'lock') acts += 1;
       const need = cum / rate + acts;
-      s.need = need;
+      s.need = real / rate + acts; // real time to afford it (for gates)
       const den = need + T - READY - P.grace * 0.5;
       if (den > 0) sp = Math.min(sp, (s.tdist - 0.5) / den);
     }
-    stage.flowSpeed = Math.max(0.04, sp);
+    stage.flowSpeed = Math.max(0.04, sp) * Gen.SPEED_BOOST;
     stage.slack = T;
     // gates close before the water arrives (forces building them early) but never before a player can afford them
     for (const s of solution) {
