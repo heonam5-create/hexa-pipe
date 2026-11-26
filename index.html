@@ -28,7 +28,7 @@ window.HP_EMBED={"cell": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARQAAAEU
   'use strict';
   const HP = (window.HP = window.HP || {});
 
-  HP.VERSION = '2.6.1';
+  HP.VERSION = '2.7.0';
 
   // ---- Direction helpers (N=0, E=1, S=2, W=3) ----
   HP.DIRS = [[0, -1], [1, 0], [0, 1], [-1, 0]];
@@ -1080,7 +1080,12 @@ window.HP_EMBED={"cell": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARQAAAEU
   // winnable from 0 gold by playing the hexa puzzle.
   // ------------------------------------------------------------------
   const Gen = (HP.StageGen = {});
-  Gen.FLOW_SCALE = 0.805; // 0.7 × 1.15: default water 15% faster (more tension)
+  const READY = 10; // seconds before the water starts (game.js READY_TIME)
+  // target time margin (seconds) for the reference player: 5s on stage 1 → 2.5s on stage 80
+  // reference player = a slightly slower-than-average 20-30s player (85% of the measured average income),
+  // so most players in that range can clear every stage; faster players get a bit more room.
+  Gen.REF_PACE = 0.85;
+  Gen.slack = function (level) { return 5 - 2.5 * Math.min(1, (level - 1) / 79); };
 
   Gen.params = function (L) {
     let w = 5, h = 5;
@@ -1461,26 +1466,31 @@ window.HP_EMBED={"cell": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARQAAAEU
     const slopeD = solution.filter((q) => cells[q.y][q.x].kind === 'slope').map((q) => q.dist);
     solution.forEach((q) => { q.tdist = q.dist - slopeD.filter((d) => d < q.dist).length * (1 - 1 / Flow.SLOPE); });
     stage.pieces = pieces;
-    const rate = Gen.goldRate(P.colors, level) * 0.72;
+    // Water speed is set from a 20-30s player's pace (Gen.goldRate = measured gold/sec of that player, hexa at ~1.6s/move):
+    // for every pipe on the route, (time until the water gets there) - (time to earn + place it) >= Gen.slack(level).
+    // So the margin is the same whatever the pipe prices are, and it shrinks slowly as stages go up (more tension).
+    const rate = Gen.goldRate(P.colors, level) * Gen.REF_PACE * (P.bonus ? 2 : 1);
+    const T = Gen.slack(level) + (P.bonus ? 3 : 0);
     const byDist = solution.slice().sort((a, b) => a.dist - b.dist);
-    let cum = 0, n = 0, locks = 0, maxSpeed = P.speed;
+    let cum = 0, acts = 0, sp = P.speed;
     for (const s of byDist) {
       const c = cells[s.y][s.x];
-      if (!s.fixed) { cum += Math.round(HP.CATALOG[s.type].price * mult); n++; }
-      if (c.kind === 'ice') cum += c.iceCost;
-      if (c.kind === 'lock') locks++;
-      const need = cum / rate + n * 1.0 + locks * 1.5 + 1;
-      if (need > 5) maxSpeed = Math.min(maxSpeed, s.tdist / (need - 5));
+      if (!s.fixed) { cum += Math.round(HP.CATALOG[s.type].price * mult); acts += 1.2; }
+      if (c.kind === 'ice') { cum += c.iceCost; acts += 1; }
+      if (c.kind === 'lock') acts += 1;
+      const need = cum / rate + acts;
       s.need = need;
+      const den = need + T - READY - P.grace * 0.5;
+      if (den > 0) sp = Math.min(sp, (s.tdist - 0.5) / den);
     }
-    // FLOW_SCALE: global water speed (0.7 = 30% slower than the balanced speed)
-    stage.flowSpeed = Math.max(0.075, Math.min(P.speed, maxSpeed)) * Gen.FLOW_SCALE;
+    stage.flowSpeed = Math.max(0.04, sp);
+    stage.slack = T;
     // gates close before the water arrives (forces building them early) but never before a player can afford them
     for (const s of solution) {
       const c = cells[s.y][s.x];
       if (c.kind !== 'gate') continue;
       const arrive = 10 + (s.tdist - 0.5) / stage.flowSpeed;
-      c.closeAt = Math.round(Math.min(arrive - 1, Math.max(s.need * 1.6 + 8, 25, 10 + 0.6 * (arrive - 10))));
+      c.closeAt = Math.round(Math.min(arrive - 1, Math.max(s.need + T + 2, 10 + 0.6 * (arrive - 10))));
     }
     stage.bonus = P.bonus;
     stage.boss = P.boss;
