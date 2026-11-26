@@ -640,7 +640,7 @@
     if (!Gen.verify(stage)) return null;
 
     // ---- economy & water speed tuned so it is winnable from 0 gold ----
-    const mult = 1 + (level - 1) * 0.015;
+    const mult = 1; // flat pipe prices (economy.js)
     let minGold = 0, pieces = 0;
     solution.forEach((s) => {
       if (s.fixed) return;

@@ -1646,7 +1646,7 @@
       btn({ x: x + colW - 64, y: y + 6, w: 58, h: 52 }, '+', { color: '#3a4f72', size: 30, disabled: v >= 3 }, () => { s[key] = Math.min(3, v + 1); applySettings(); HP.save.write(); });
     };
     stepper('waterLv', '💧 물 이동 속도', (v) => (v === 0 ? '기본' : (v > 0 ? '+' : '') + v + ' (' + Math.round((1 + WATER_STEP * v) * 100) + '%)'), y1);
-    stepper('priceLv', '🪙 파이프 가격', (v) => (v === 0 ? '기본' : (v > 0 ? '+' : '') + v + 'G'), y1 + 74);
+    stepper('priceLv', '🪙 파이프 가격', (v) => (HP.CATALOG.straight.price + v) + 'G' + (v === 0 ? ' (기본)' : ''), y1 + 74);
     let y2 = y1 + 152;
     btn({ x: colX[1], y: y2, w: colW, h: 56 }, (s.lang === 'en' ? '🌐 Language: English' : '🌐 언어: 한국어'), { color: '#1f6f8a', size: 20 }, () => {
       s.lang = s.lang === 'en' ? 'ko' : 'en';
