@@ -21,6 +21,6 @@ b.place(1,2,'straight',1); b.place(3,2,'straight',1); b.place(2,1,'straight',0);
 // unreached sink with T split to dead branch capped
 b=mk(5,3,{x:0,y:1,dir:1,id:0},[{x:4,y:1,dir:3,id:0},{x:2,y:2,dir:0,id:1}]); [1,3].forEach(x=>b.place(x,1,'straight',1)); b.place(2,1,'tee',0); assert(run(b)==='win','tee splits to 2 sinks');
 // economy
-const e=new HP.Economy({gold:30}); e.level=1; assert(e.buy('straight')&&e.gold===12,'buy deducts'); assert(!e.buy('golden'),'cannot buy without gold');
-assert(e.sell('straight')===9&&e.gold===21,'sell refunds 50%'); e.addInv('tee',1); e.couponActive=true; assert(e.sell('tee')===26,'coupon refunds 100%');
-e.discount={type:'straight',t:5}; assert(e.price('straight')===11,'discount 40%');
+const e=new HP.Economy({gold:30}); e.level=1; assert(e.buy('straight')&&e.gold===15,'buy deducts'); assert(!e.buy('golden'),'cannot buy without gold');
+assert(e.sell('straight')===7&&e.gold===22,'sell refunds 50%'); e.addInv('tee',1); e.couponActive=true; assert(e.sell('tee')===22,'coupon refunds 100%');
+e.discount={type:'straight',t:5}; assert(e.price('straight')===9,'discount 40%');

@@ -280,7 +280,7 @@
   // Water speed does NOT follow pipe prices: it is tuned as if a basic pipe cost SPEED_REF_PRICE,
   // then sped up by SPEED_BOOST. Changing prices only changes how hard it is to keep up.
   Gen.SPEED_REF_PRICE = 15;
-  Gen.SPEED_BOOST = 1.0;
+  Gen.SPEED_BOOST = 1.1; // water +10% (time pressure)
   Gen.slack = function (level) { return 5 - 2.5 * Math.min(1, (level - 1) / 79); };
 
   Gen.params = function (L) {
