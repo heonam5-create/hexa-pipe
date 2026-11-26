@@ -28,7 +28,7 @@ window.HP_EMBED={"cell": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARQAAAEU
   'use strict';
   const HP = (window.HP = window.HP || {});
 
-  HP.VERSION = '2.6.0';
+  HP.VERSION = '2.6.1';
 
   // ---- Direction helpers (N=0, E=1, S=2, W=3) ----
   HP.DIRS = [[0, -1], [1, 0], [0, 1], [-1, 0]];
@@ -1080,7 +1080,7 @@ window.HP_EMBED={"cell": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARQAAAEU
   // winnable from 0 gold by playing the hexa puzzle.
   // ------------------------------------------------------------------
   const Gen = (HP.StageGen = {});
-  Gen.FLOW_SCALE = 0.7;
+  Gen.FLOW_SCALE = 0.805; // 0.7 × 1.15: default water 15% faster (more tension)
 
   Gen.params = function (L) {
     let w = 5, h = 5;

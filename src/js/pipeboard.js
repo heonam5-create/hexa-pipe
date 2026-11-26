@@ -272,7 +272,7 @@
   // winnable from 0 gold by playing the hexa puzzle.
   // ------------------------------------------------------------------
   const Gen = (HP.StageGen = {});
-  Gen.FLOW_SCALE = 0.7;
+  Gen.FLOW_SCALE = 0.805; // 0.7 × 1.15: default water 15% faster (more tension)
 
   Gen.params = function (L) {
     let w = 5, h = 5;
